@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AJIO — Products</title>
+  <style>
+    /* reset / base */
+    * { box-sizing: border-box; }
+    body { font-family: "Source Sans 3", Arial, sans-serif; margin: 0; color: #222; }
+
+    /* Top navbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 5%;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      gap: 16px;
+    }
+    /* home button (before logo) */
+    .home-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:40px;
+      height:40px;
+      margin-right:12px;
+      text-decoration:none;
+      color:inherit;
+      border-radius:6px;
+    }
+    .home-btn svg{ width:50px; height:30px; display:block; }
+    .home-btn:focus { outline: 2px solid rgba(0,0,0,0.12); outline-offset:2px; }
+
+    .logo { display:flex; align-items:center; gap:12px; }
+    .logo img { height:44px; display:block; }
+
+    /* center nav links */
+    .nav-centre {
+      display:flex;
+      gap: 18px;
+      align-items:center;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav-item { position: relative; }
+    .nav-link {
+      text-decoration: none;
+      color: #122;
+      font-weight: 400;
+      padding: 8px 6px;
+      display:inline-block;
+    }
+
+    /* mega card (shows on hover / focus) */
+    .mega-card {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 820px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      padding: 18px;
+      display: none;
+      z-index: 1200;
+    }
+    .nav-item:focus-within .mega-card,
+    .nav-item:hover .mega-card { display: block; }
+
+    .mega-grid { display:flex; gap:28px; }
+    .mega-col { flex:1 1 0; min-width:140px; }
+    .mega-col h4 { margin:0 0 10px; font-size:13px; letter-spacing: .02em; }
+    .mega-col ul { list-style:none; padding:0; margin:0; }
+    .mega-col li { margin:6px 0; }
+    .mega-col a { color:#25404a; text-decoration:none; font-size:13px; }
+    .mega-col a:hover { text-decoration:underline; }
+
+    /* utilities (search + right links) */
+    .utilities { display:flex; align-items:center; gap:12px; }
+    #nav-search {
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid #ddd;
+      width:240px;
+      background:#faf9f7;
+    }
+    .right-links { display:flex; gap:12px; align-items:center; font-size:13px; }
+    .visit { background:#000; color:#fff; padding:6px 10px; border-radius:6px; text-decoration:none; }
+
+    /* cart count link */
+    .cart-link { text-decoration:none; color:#122; display:flex; align-items:center; gap:8px; }
+    .cart-count { background:#e3342f; color:#fff; padding:4px 8px; border-radius:999px; font-weight:700; font-size:12px; }
+
+    /* products grid */
+    .products { display:flex; gap:20px; padding:28px 5%; flex-wrap:wrap; justify-content:center; }
+    .product-card {
+      width: 220px;
+      border:1px solid #eee;
+      border-radius:8px;
+      overflow:hidden;
+      text-align:center;
+      background:#fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+    }
+    .product-card img { width:100%; height:220px; object-fit:cover; display:block; }
+    .product-body { padding:12px; }
+    .product-title { font-size:14px; margin:6px 0; color:#222; }
+    .product-price { color:#666; margin-bottom:10px; }
+    .btn { background:#111; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; }
+
+    /* small screens */
+    @media (max-width:900px){
+      .mega-card { position: static; width: auto; box-shadow:none; padding:12px; margin-top:6px; }
+      .nav-centre { display:none; } /* hide large nav on small screens for brevity */
+      .topbar { padding:12px; }
+      .products { padding:20px; gap:16px; }
+    }
+    h1 {
+      text-align: center;
+      padding-top: 30px;
+      margin-top: 20px;
+      background-color: rgb(191, 236, 236);
+      height: 100px;
+      font-size: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <!-- home icon button: navigates to index.html -->
+    <a class="home-btn" href="index.html" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z" fill="currentColor"/>
+      </svg>
+    </a>
+    <div class="logo">
+      <img src="https://assets-jiocdn.ajio.com/static/img/Ajio-Logo.svg" alt="AJIO">
+    </div>
+
+    <nav class="nav-centre" aria-label="Main">
+      <div class="nav-item">
+        <a class="nav-link" href="MEN.html" aria-haspopup="true">MEN</a>
+      </div>
+
+      <div class="nav-item">
+        <a class="nav-link" href="#">WOMEN</a>
+      </div>
+
+      <a class="nav-link" href="#">KIDS</a>
+      <a class="nav-link" href="#">BEAUTY</a>
+      <a class="nav-link" href="#">HOME & KITCHEN</a>
+    </nav>
+
+    <div class="utilities">
+      <input id="nav-search" type="search" placeholder="Search AJIO" aria-label="Search AJIO">
+      <div class="right-links">
+        <a href="#" class="nav-link">Sign In / Join</a>
+        <a href="#" class="nav-link">Customer Care</a>
+        <a class="visit" href="#">Visit AJIOLUXE</a>
+      </div>
+      <a class="cart-link" href="cart.html">Cart <span id="count" class="cart-count">0</span></a>
+    </div>
+  </header>
+
+  <main>
+    <h1>CLOTHING</h1>
+    <section class="products" aria-label="Products">
+      <article class="product-card" data-name="saree" data-price="1999">
+        <img src="img/saree.png" alt="Saree">
+        <div class="product-body">
+          <div class="product-title">Saree</div>
+          <div class="product-price">₹1999</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Kurta Set" data-price="1499">
+        <img src="img/kurtaset.png" alt="Kurta Set">
+        <div class="product-body">
+          <div class="product-title">Kurta Set</div>
+          <div class="product-price">₹1499</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Jacket" data-price="1199">
+        <img src="img/jacket.png" alt="Jacket">
+        <div class="product-body">
+          <div class="product-title">Jacket</div>
+          <div class="product-price">₹1199</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Pyjama set" data-price="358">
+        <img src="img/pyjama.png" alt="Pyjama set">
+        <div class="product-body">
+          <div class="product-title">Pyjama set</div>
+          <div class="product-price">₹358</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Women oversized fit top" data-price="359">
+        <img src="img/top.png" alt="Women oversized fit top">
+        <div class="product-body">
+          <div class="product-title">Women Oversized Fit Top</div>
+          <div class="product-price">₹359</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+    </section>
+
+    <h1>ACCESSORIES</h1>
+    <section class="products" aria-label="Products">
+      <article class="product-card" data-name="Tote Bag" data-price="1299">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20250218/VHRE/67b4653959f8353980da1f23/-473Wx593H-466759973-black-MODEL.jpg" alt="Tote Bag">
+        <div class="product-body">
+          <div class="product-title">Tote Bag</div>
+          <div class="product-price">₹1299</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Women Classic Skin Belt" data-price="199">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20231009/TFyK/65242147afa4cf41f534a0df/-1117Wx1400H-450158725-nude-MODEL.jpg" alt="Women Classic Skin Belt">
+        <div class="product-body">
+          <div class="product-title">Women Classic Skin Belt</div>
+          <div class="product-price">₹199</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Women Winter Head Band" data-price="199">
+        <img src="https://assets.ajio.com/medias/sys_master/root1/20250916/B4XM/68c948c18bfb9009ac0b9374/-473Wx593H-442951439-beige-MODEL.jpg" alt="Women Winter Head Band">
+        <div class="product-body">
+          <div class="product-title">Women Winter Head Band</div>
+          <div class="product-price">₹199</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Women Woven Shawl" data-price="390">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20240105/E30o/65975be374cb305fe004b76c/-473Wx593H-466949471-grey-MODEL.jpg" alt="Women Woven Shawl">
+        <div class="product-body">
+          <div class="product-title">Women Woven Shawl</div>
+          <div class="product-price">₹390</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Women Sunglasses " data-price="2292">
+        <img src="https://assets.ajio.com/medias/sys_master/root1/20251126/5RUo/6926ffbc88d6d62ff80c6e46/-473Wx593H-469750726-brown-MODEL.jpg" alt="Women Sunglasses ">
+        <div class="product-body">
+          <div class="product-title">Women Sunglasses</div>
+          <div class="product-price">₹2292</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+    </section>
+
+    <h1>JEWELLERY</h1>
+    <section class="products" aria-label="Products">
+      <article class="product-card" data-name="Golden Earrings" data-price="99">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20240809/f8Cq/66b599e76f60443f31fa4fc1/-473Wx593H-700274204-gold-MODEL.jpg" alt="Golden Earrings">
+        <div class="product-body">
+          <div class="product-title">Golden Earrings</div>
+          <div class="product-price">₹99</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Silver Earrings" data-price="149">
+        <img src="https://assets.ajio.com/medias/sys_master/root1/20250911/TT6t/68c25fb58bfb9009acf759dd/-473Wx593H-6005418960-multi-MODEL.jpg" alt="Silver Earrings">
+        <div class="product-body">
+          <div class="product-title">Silver Earrings</div>
+          <div class="product-price">₹149</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="ring" data-price="49">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20230816/N5iT/64dcd51aeebac147fccdd20b/-1117Wx1400H-466466129-silver-MODEL3.jpg" alt="ring">
+        <div class="product-body">
+          <div class="product-title">ring</div>
+          <div class="product-price">₹49</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="bangles" data-price="249">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20240305/cRos/65e6a96d05ac7d77bb9766c6/-473Wx593H-6006460970-multi-MODEL.jpg" alt="bangles">
+        <div class="product-body">
+          <div class="product-title">bangles</div>
+          <div class="product-price">₹249</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="watch" data-price="499">
+        <img src="https://assets.myntassets.com/h_1440,q_100,w_1080/v1/assets/images/28138054/2024/3/26/42c77bda-9441-4e93-8a9f-b433b2c401cf1711447071222-Fastrack-Women-Dial--Bracelet-Style-Straps-Analogue-Watch-FV-11.jpg" alt="watch">
+        <div class="product-body">
+          <div class="product-title">watch</div>
+          <div class="product-price">₹499</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+    </section>
+
+    <h1>FOOTWEAR</h1>
+    <section class="products" aria-label="Products">
+      <article class="product-card" data-name="sandals" data-price="199">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20241221/cIua/6765f0820f47f80c871553a2/-473Wx593H-700784052-tan-MODEL.jpg" alt="sandals">
+        <div class="product-body">
+          <div class="product-title">Sandals</div>
+          <div class="product-price">₹199</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="flip-flops" data-price="249">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20250322/9Gyz/67de68c755340d4b4f80e80d/-473Wx593H-466696919-multi-MODEL.jpg" alt="flip-flops">
+        <div class="product-body">
+          <div class="product-title">Flip-Flops</div>
+          <div class="product-price">₹249</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="runningshoes" data-price="999">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20240515/A5Zz/6643ba7f16fd2c6e6a06480a/-473Wx593H-467332485-pink-MODEL.jpg" alt="runningshoes">
+        <div class="product-body">
+          <div class="product-title">runningshoes</div>
+          <div class="product-price">₹999</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="flats" data-price="374">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20220216/BGZI/620c1a01f997dd03e2d28db9/-473Wx593H-450147818-beige-MODEL.jpg" alt="flats">
+        <div class="product-body">
+          <div class="product-title">Flats</div>
+          <div class="product-price">₹374</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="casual-shoes" data-price="440">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20230821/tWIM/64e389a5ddf7791519582742/-473Wx593H-469526584-pink-MODEL.jpg" alt="casual-shoes">
+        <div class="product-body">
+          <div class="product-title">Casual-Shoes</div>
+          <div class="product-price">₹440</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+    </section>
+
+    <h1>GADGETS</h1>
+    <section class="products" aria-label="Products">
+      <article class="product-card" data-name="Boat smart-watch" data-price="1399">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20221208/voTa/63920209f997ddfdbdc8573e/-473Wx593H-4931784200-multi-MODEL.jpg" alt="Boat smart-watch">
+        <div class="product-body">
+          <div class="product-title">Boat smart-watch</div>
+          <div class="product-price">₹1399</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="Boat Wireless Earbuds" data-price="999">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20240710/Wb7m/668e8ed81d763220fa502165/-473Wx593H-4942496740-multi-MODEL.jpg" alt="Boat Wireless Earbuds">
+        <div class="product-body">
+          <div class="product-title">Boat Wireless Earbuds</div>
+          <div class="product-price">₹999</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="protronics wired earphone" data-price="400">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20250530/vSil/6839ac9c55340d4b4f707907/-1117Wx1400H-4944957780-multi-MODEL.jpg" alt="protronics wired earphone">
+        <div class="product-body">
+          <div class="product-title">protronics wired earphone</div>
+          <div class="product-price">₹400</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Water-resistant Speakers" data-price="3099">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20230208/RZ2x/63e3c810aeb26924e360fc37/-1117Wx1400H-4927969100-multi-MODEL.jpg" alt="Water-resistant Speakers">
+        <div class="product-body">
+          <div class="product-title">Water-resistant Speakers</div>
+          <div class="product-price">₹3099</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Portable Bluetooth Speaker" data-price="1299">
+        <img src="https://m.media-amazon.com/images/I/71VnOdhmNtL.jpg" alt="Portable Bluetooth Speaker">
+        <div class="product-body">
+          <div class="product-title">Portable Bluetooth Speaker</div>
+          <div class="product-price">₹1299</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+    </section>
+
+    <h1>BEAUTY</h1>
+    <section class="products" aria-label="Products">
+      <article class="product-card" data-name="Intensive Care Cocoa Glow Body Lotion" data-price="454">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20221102/fr6B/63621327aeb269659c6ad2c8/-1117Wx1400H-4908967580-multi-MODEL.jpg" alt="Intensive Care Cocoa Glow Body Lotion">
+        <div class="product-body">
+          <div class="product-title">Intensive Care Cocoa Glow Body Lotion</div>
+          <div class="product-price">₹454</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+
+      <article class="product-card" data-name="The Derma Co Vitamin C Face Serum" data-price="575">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20240723/MR1P/669f88741d763220fa1146b7/-1117Wx1400H-4936821620-multi-MODEL.jpg" alt="The Derma Co Vitamin C Face Serum">
+        <div class="product-body">
+          <div class="product-title">The Derma Co Vitamin C Face Serum</div>
+          <div class="product-price">₹575</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Rosemary Anti-Hair Fall Shampoo" data-price="449">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20230925/zh6d/651148d9ddf7791519f8159c/-473Wx593H-4938572830-multi-MODEL.jpg" alt="Rosemary Anti-Hair Fall Shampoo">
+        <div class="product-body">
+          <div class="product-title">Rosemary Anti-Hair Fall Shampoo</div>
+          <div class="product-price">₹449</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="NIVEA original care Lip Balm" data-price="249">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20231220/OzBd/6582d4ecafa4cf41f5dd8c1b/-1117Wx1400H-4901801370-multi-MODEL.jpg" alt="NIVEA Lip Balm">
+        <div class="product-body">
+          <div class="product-title">NIVEA<br> original care Lip Balm</div>
+          <div class="product-price">₹109</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+      <article class="product-card" data-name="Minimalist SPF 50PA ++++ Sunscreen" data-price="379">
+        <img src="https://assets.ajio.com/medias/sys_master/root/20230608/n4Rg/648177c6d55b7d0c635868e7/-473Wx593H-4924945590-multi-MODEL.jpg" alt="Minimalist SPF 50PA ++++ Sunscreen">
+        <div class="product-body">
+          <div class="product-title">Minimalist SPF 50PA ++++ Sunscreen</div>
+          <div class="product-price">₹379</div>
+          <button class="btn add-to-cart">Add to cart</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // cart stored in localStorage as "ajio_cart"
+    function loadCart() {
+      try { return JSON.parse(localStorage.getItem('ajio_cart')) || []; }
+      catch(e){ return []; }
+    }
+    function saveCart(cart) { localStorage.setItem('ajio_cart', JSON.stringify(cart)); updateCount(); }
+    function updateCount(){
+      const cart = loadCart();
+      const total = cart.reduce((s,i)=>s + (i.qty||1), 0);
+      document.getElementById('count').textContent = total;
+    }
+
+    function addToCartObj(item){
+      const cart = loadCart();
+      const found = cart.find(i=>i.name === item.name);
+      if(found) found.qty = (found.qty||1) + 1;
+      else cart.push(Object.assign({qty:1}, item));
+      saveCart(cart);
+    }
+
+    // wire buttons
+    document.addEventListener('click', function(e){
+      if(e.target.matches('.add-to-cart')){
+        const card = e.target.closest('.product-card');
+        const item = {
+          name: card.dataset.name,
+          price: Number(card.dataset.price||0),
+          src: card.querySelector('img')?.src || ''
+        };
+        addToCartObj(item);
+        e.target.textContent = 'Added ✓';
+        setTimeout(()=> e.target.textContent = 'Add to cart', 900);
+      }
+    });
+
+    // close mega-cards on outside click (keeps hover for desktop)
+    document.addEventListener('click', function(e){
+      // if click on nav-link we leave default behaviour (hover displays)
+      // this handler will close any open cards toggled for touch devices (if implemented)
+      // nothing required here for current CSS-only hover on desktop
+    });
+
+    // init
+    updateCount();
+  </script>
+</body>
+</html>

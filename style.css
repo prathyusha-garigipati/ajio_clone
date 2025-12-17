@@ -1,0 +1,655 @@
+/* nav bar starts here */
+.nav-container
+{
+    display: flex;
+    justify-content: space-between;
+    padding-left:7%;
+    padding-right: 7%;
+    height: 12vh;
+}
+.ajio-nav-logo
+{
+    height: 45px;
+}
+#logo-container-div
+{
+    display:flex;
+    align-items:center;
+}
+.nav-container-div
+{
+  width: 33%;
+  text-decoration: none;
+}
+#nav-categories-container{
+    display: flex;
+    align-items: end;
+    padding-bottom: 1%;
+    justify-content: space-between;
+}
+#nav-categories-container a {
+  text-decoration: none !important;
+  color: #000 !important;
+}
+#nav-utilities-container{
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    padding-left: 1.5%;
+    padding-bottom: 0.8%;
+}
+
+#nav-search-div{
+    border-radius: 1000px;
+    padding: 0.8% 2.5%;
+    border: 1px solid black;
+    background-color: rgb(243,243,227);
+    width: 70%;
+    
+}
+*{
+  font-family: "Source Sans 3", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+.wishlistIcon{
+    padding-left: 2%;
+}
+.shopping-bag-icon{
+    padding-left: 2%;
+    height: 40%;
+}
+.right{
+    display: flex;
+    justify-content:space-between;
+    padding-right: 21px;
+    padding-bottom: 8%;
+    padding-top: 1%;
+    font-size: 13px;
+}
+.right a{
+    text-decoration: none !important;
+    color: #3e3c3c !important;
+    padding-left: 20px;
+}
+
+
+/* top trends section */
+.top-trends-grid {
+  display: flex;
+  gap: 36px;              /* increased gap for more space between images */
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: nowrap;      /* keep them in one row; change to wrap if you want wrapping on small screens */
+  margin: 20px 7%;
+  box-sizing: border-box;
+}
+
+.top-trends-grid .trend-item {
+  flex: 0 0 22%;          /* reduce width a bit to accommodate larger gap */
+  max-width: 22%;
+  overflow: hidden;       /* hide scaled part of image */
+  box-sizing: border-box;
+}
+
+.top-trends-grid .trend-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 300ms ease;
+  transform-origin: center center;
+}
+
+/* small zoom on hover */
+.top-trends-grid .trend-item:hover img,
+.top-trends-grid .trend-item:focus-within img {
+  transform: scale(1.06);
+}
+
+/* responsive: 2-per-row on medium, 1-per-row on small screens */
+@media (max-width: 900px) {
+  .top-trends-grid .trend-item { flex: 0 0 48%; max-width: 48%; }
+}
+@media (max-width: 480px) {
+  .top-trends-grid { gap: 12px; margin-left:6%; margin-right:6%; }
+  .top-trends-grid .trend-item { flex: 0 0 100%; max-width: 100%; }
+}
+.reliance {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  box-sizing: border-box;
+}
+
+/* Make the reliance image scale to the same width as the carousel.
+   If your carousel is constrained by a max-width (e.g. inside .container), this image will match it.
+   If you want an explicit max width (same as carousel), set --carousel-max as needed. */
+:root { --carousel-max: 1500px; } /* increased to make reliance image wider */
+
+.reliance img {
+  display: block;
+  width: 100%;
+  max-width: var(--carousel-max);
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+/* Responsive sizes */
+@media (max-width: 900px) {
+  .reliance img { max-width: 300px; }
+}
+@media (max-width: 480px) {
+  .reliance img { max-width: 180px; }
+}
+
+/* ajio exclusive section */
+.ajio-exclusive-grid {
+  display: flex;
+  flex-wrap: wrap;        /* allow multiple rows when space is limited */
+  gap: 24px;              /* space between items */
+  justify-content: space-between;
+  margin: 20px 7%;
+  box-sizing: border-box;
+}
+
+.ajio-exclusive-grid .trend-item {
+  flex: 0 0 24%;          /* four items per row on large screens */
+  max-width: 24%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ajio-exclusive-grid .trend-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+/* small zoom on hover (optional) */
+.ajio-exclusive-grid .trend-item:hover img,
+.ajio-exclusive-grid .trend-item:focus-within img {
+  transform: scale(1.04);
+}
+
+/* Responsive: 2 per row on medium, 1 per row on small screens */
+@media (max-width: 900px) {
+  .ajio-exclusive-grid .trend-item { flex: 0 0 48%; max-width: 48%; }
+}
+@media (max-width: 480px) {
+  .ajio-exclusive-grid { gap: 12px; margin-left:6%; margin-right:6%; }
+  .ajio-exclusive-grid .trend-item { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* ajio exclusive carousel section */
+/* keep 4 items in a single row when inside the carousel slide */
+.ajio-exclusive-carousel .ajio-exclusive-grid {
+  flex-wrap: nowrap;       /* keep all 4 items on one row */
+  overflow: hidden;
+  align-items: stretch;
+}
+
+/* ensure each item stays equal width inside the carousel */
+.ajio-exclusive-carousel .ajio-exclusive-grid .trend-item {
+  flex: 0 0 24%;
+  max-width: 24%;
+}
+
+/* ensure images scale nicely */
+.ajio-exclusive-carousel .ajio-exclusive-grid .trend-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* adjust gap if you want more space */
+.ajio-exclusive-carousel .ajio-exclusive-grid { gap: 24px; }
+
+/* make carousel 8 and 9 images slightly narrower and centered */
+#carouselExampleIndicators8 .carousel-item img,
+#carouselExampleIndicators9 .carousel-item img {
+  width: 95%;
+  max-width: 1300px; /* adjust to match desired carousel width */
+  margin: 0 auto;
+  display: block;
+  object-fit: cover;
+}
+.ajiopoints img
+{
+padding-top: 1%;
+}
+
+/* Westernwear: keep items side-by-side (3 per row) inside carousel slide */
+.westernwear-carousel .westernwear-grid {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: nowrap; /* keep in one row */
+  box-sizing: border-box;
+}
+
+/* each item 1/3 of the row (accounting for gaps) */
+.westernwear-carousel .westernwear-grid .trend-item {
+  flex: 0 0 calc((100% - 48px) / 3); /* 48px = 2 * gap */
+  max-width: calc((100% - 48px) / 3);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.westernwear-carousel .westernwear-grid .trend-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+/* optional small zoom on hover */
+.westernwear-carousel .westernwear-grid .trend-item:hover img {
+  transform: scale(1.04);
+}
+
+/* responsive: 2 per row on medium, 1 per row on small screens */
+@media (max-width: 900px) {
+  .westernwear-carousel .westernwear-grid .trend-item {
+    flex: 0 0 48%;
+    max-width: 48%;
+  }
+}
+@media (max-width: 480px) {
+  .westernwear-carousel .westernwear-grid {
+    gap: 12px;
+  }
+  .westernwear-carousel .westernwear-grid .trend-item {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+/*footer section*/
+.footer {
+    text-transform: uppercase;
+    background-color: rgb(44, 65, 82);
+    box-sizing: border-box;
+    padding: 70px 70px;
+    line-height: 1.5;
+    font-family: 'Poppins', sans-serif;
+    border-top: gray;
+    text-align: justify;
+    
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.footer-col {
+    width: 20%;
+    padding: 0 30px;
+}
+.footer-col h4 {
+    font-size: 13px;
+    color: rgb(255,255,255);
+    margin-bottom: 35px;
+    font-weight: bolder;
+    position: relative;
+    margin-left: 38px;
+}
+
+.footer-col h4::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    height: 2px;
+    box-sizing: border-box;
+    width: 50px;
+}
+
+ul {
+    list-style-type: none;
+}
+
+.footer-col ul li a {
+    font-size: 11px;
+    text-decoration: none;
+    font-weight: 300;
+    color: rgb(255,255,255);
+    display: block;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.footer-col ul li a:hover {
+    padding-left: 8px;
+}
+.social-links a {
+    margin-left: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    line-height: 40px;
+    border-radius: 15%;
+    color: #222;
+    transition: all 0.5s ease;
+
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+#first-right {
+    height: 100%;
+    width: 25%;
+    /* font-size: 11px; */
+    color: rgb(104, 101, 101);
+}
+
+.right {
+    display: flex;
+    justify-content: space-between;
+    margin: auto;
+    text-align: left;
+}
+
+.right>p {
+    font-family: HCoGothamSSmLight, Arial, Sans-Serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-left: 1px solid gray;
+    padding-left: 10px;
+    color: gray;
+}
+
+#bottom-footer{
+    height: 140px;
+    width: 100%;
+    background-color: rgb(44, 65, 82);
+    justify-content: space-between;
+    display: flex;
+    
+}
+#main{
+    /* font-size: 14px; */
+
+    width: 40%;
+    margin-left: 110px;
+    margin-top: 30px;
+    color: rgb(255,255,255);
+    
+}
+
+#btm-left{
+    font-size: 14px;
+    margin: auto;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+}
+#btm-right{
+    margin-top: 32px;
+    color: rgb(255,255,255);
+    margin-right: 110px;
+}
+#f-btns{
+    display: grid;
+    text-align: center;
+   margin-top: 18px;
+    height: 110px;
+    width: 55px;
+    margin-right: 45px;
+    grid-gap: 5px;
+
+}
+#foot-btn{
+  
+    background-color: #ffffff;
+    height: 45px;
+    width: 45px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+#foot-btn1{
+    background-color: #ffffff;
+    font-size: 35px;
+    height: 44px;
+    width: 44px;
+    border-radius: 50px;
+    cursor: pointer;
+    
+}
+/* footwear section */
+.footwear-carousel .footwear-grid {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: nowrap; /* keep items in a single row on wide screens */
+  box-sizing: border-box;
+}
+
+.footwear-carousel .footwear-grid .trend-item {
+  flex: 0 0 24%;      /* four items per row (adjust percent if you change gap) */
+  max-width: 24%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.footwear-carousel .footwear-grid .trend-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+/* optional small zoom on hover */
+.footwear-carousel .footwear-grid .trend-item:hover img {
+  transform: scale(1.04);
+}
+
+/* responsive: 2 per row on medium, 1 per row on small screens */
+@media (max-width: 900px) {
+  .footwear-carousel .footwear-grid .trend-item {
+    flex: 0 0 48%;
+    max-width: 48%;
+  }
+}
+@media (max-width: 480px) {
+  .footwear-carousel .footwear-grid {
+    gap: 12px;
+  }
+  .footwear-carousel .footwear-grid .trend-item {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* Ethnicwear: place items side-by-side (3 per row) and make responsive */
+.ethnicwear-carousel .ethnicwear-grid {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: space-between;
+  flex-wrap: nowrap; /* keep items in one row on wide screens */
+  box-sizing: border-box;
+}
+
+.ethnicwear-carousel .ethnicwear-grid .trend-item {
+  flex: 0 0 calc((100% - 48px) / 3); /* three items per row, accounting for gap */
+  max-width: calc((100% - 48px) / 3);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ethnicwear-carousel .ethnicwear-grid .trend-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 250ms ease;
+}
+
+/* optional hover zoom */
+.ethnicwear-carousel .ethnicwear-grid .trend-item:hover img {
+  transform: scale(1.04);
+}
+
+/* responsive: 2 per row on medium, 1 per row on small screens */
+@media (max-width: 900px) {
+  .ethnicwear-carousel .ethnicwear-grid .trend-item {
+    flex: 0 0 48%;
+    max-width: 48%;
+  }
+}
+@media (max-width: 480px) {
+  .ethnicwear-carousel .ethnicwear-grid {
+    gap: 12px;
+  }
+  .ethnicwear-carousel .ethnicwear-grid .trend-item {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+.ajiocare{
+  width: 50%;
+}
+
+/* cart button (fixed) */
+.cart-button {
+  position: fixed;
+  right: 18px;
+  top: 18px;
+  background: #111;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 2000;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+.cart-button.pop { transform: scale(1.08); transition: transform 120ms ease; }
+.cart-icon { font-size: 18px; line-height: 1; }
+.cart-badge {
+  background: #ff4b4b;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+/* cart modal */
+.cart-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.4);
+  z-index: 2500;
+}
+.cart-modal.open { display: flex; }
+.cart-modal-inner {
+  width: 420px;
+  max-width: 92%;
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.2);
+  position: relative;
+}
+.cart-close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+.cart-items { max-height: 320px; overflow: auto; margin-top: 8px; }
+.cart-row { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+.cart-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+.cart-row .meta { flex: 1; }
+.cart-row .title { font-size: 13px; color: #222; margin-bottom: 6px; }
+.cart-row .controls { font-size: 13px; }
+.cart-row .controls button { padding: 4px 8px; margin: 0 6px; }
+.cart-row .remove { background: transparent; border: none; color: #c22; cursor: pointer; }
+.cart-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.btn-clear { background: #111; color: #fff; padding: 8px 12px; border-radius: 6px; border: none; cursor: pointer; }
+.empty { color: #666; padding: 12px 0; }
+/* end cart styles */
+.navbar {
+  background: #fff;
+  padding: 15px 40px;
+  border-bottom: 1px solid #ddd;
+  position: relative;
+}
+
+.nav-item {
+  display: inline-block;
+}
+
+.nav-item a {
+  text-decoration: none;
+  color: #333;
+  padding: 10px;
+}
+
+/* MEGA MENU */
+.mega-menu {
+  display: none !important;
+  position: absolute;
+  left: 0;
+  top: 40px;
+  width: 70vw;          /* FULL WIDTH */
+  background: #fff;
+  padding: 30px 60px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  display: flex;
+  gap: 80px;
+  z-index: 999;
+  margin-top: 60px;
+  margin-left: 90px;
+  margin-right: 30px;
+}
+.nav-item:hover .mega-menu {
+  display: flex !important;
+}
+
+/* Columns */
+.mega-column h4 {
+  margin-bottom: 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.mega-column p {
+  margin: 6px 0;
+  color: #555;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.mega-column p:hover {
+  color: #000;
+  font-weight: bold;
+}
+
+/* SHOW ON HOVER */
+.nav-item:hover .mega-menu {
+  display: flex;
+}
+
